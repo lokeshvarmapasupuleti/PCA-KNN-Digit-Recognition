@@ -1,72 +1,116 @@
-PCA + KNN Handwritten Digit Recognition
-<img width="2400" height="600" alt="step1_sample_images" src="https://github.com/user-attachments/assets/eca4c352-a741-4f00-a3e0-6e1ce50a94ed" />
-<img width="1500" height="750" alt="step2_variance_curve" src="https://github.com/user-attachments/assets/05473f94-ed61-4117-84a3-772c44dfad45" />
-<img width="1650" height="900" alt="step3_accuracy_vs_components" src="https://github.com/user-attachments/assets/59d1cf9a-629f-4833-aa17-f56b8ea83202" />
-<img width="2700" height="450" alt="step4_reconstructions" src="https://github.com/user-attachments/assets/95323694-bff1-4da3-8d5e-c30ee2673ea5" />
+# PCA + KNN Handwritten Digit Recognition Pipeline
 
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.7.2-orange)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-green)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
+## 📌 Project Overview
+A Machine Learning pipeline that applies **Principal Component Analysis (PCA)** 
+for dimensionality reduction on handwritten digit images, followed by 
+**K-Nearest Neighbors (KNN)** classification to study the 
+accuracy-dimension trade-off and find the optimal feature subspace.
 
+---
 
+## 🎯 Objective
+- Reduce 64-dimensional pixel features to a compact PCA subspace
+- Train KNN classifier on reduced features
+- Find the **sweet spot** between compression and accuracy
 
+---
 
-About This Project
-This project builds a Machine Learning pipeline that compresses handwritten digit images using PCA (Principal Component Analysis) and classifies them using KNN (K-Nearest Neighbors). The goal is to find the best number of PCA components that gives maximum accuracy with minimum features.
+## 📊 Dataset
+| Property | Value |
+|---|---|
+| Name | Optical Recognition of Handwritten Digits |
+| Source | sklearn.datasets.load_digits() |
+| Total Images | 1,797 |
+| Image Size | 8x8 pixels = 64 features |
+| Classes | 0 to 9 (10 digits) |
+| Train Split | 1,437 images (80%) |
+| Test Split | 360 images (20%) |
 
-Dataset
-PropertyDetailsNameOptical Recognition of Handwritten DigitsSourcesklearn.datasets.load_digits()Total Images1,797Image Size8x8 pixels = 64 featuresClassesDigits 0 to 9Training Set1,437 imagesTest Set360 images
+---
 
-What I Did
+## 🔬 Methodology
+1. Load and visualize handwritten digit images
+2. Scale data using StandardScaler
+3. Apply PCA and plot cumulative explained variance curve
+4. Test n_components = 2, 5, 10, 20, 30, 40, 50, 64
+5. Train KNN (K=5) on each PCA-reduced dataset
+6. Plot accuracy vs n_components to find optimal dimensionality
+7. Visualize reconstructed digits at different compression levels
 
-Loaded and visualized handwritten digit images
-Scaled data using StandardScaler
-Applied PCA and plotted cumulative explained variance curve
-Tested n_components = 2, 5, 10, 20, 30, 40, 50, 64
-Trained KNN (K=5) on each PCA-reduced dataset
-Plotted accuracy vs components chart to find the sweet spot
-Visualized digit reconstructions at different compression levels
+---
 
+## 📈 Results
 
-Results
-ComponentsVariance RetainedAccuracy221.77%55.28%541.71%89.72%1059.23%92.22%2079.60%96.39%3089.56%97.22%4095.18%97.50% ← SWEET SPOT5098.34%97.50%64100.00%97.50%
+| Components | Variance Retained | Accuracy |
+|---|---|---|
+| 2 | 21.77% | 55.28% |
+| 5 | 41.71% | 89.72% |
+| 10 | 59.23% | 92.22% |
+| 20 | 79.60% | 96.39% |
+| 30 | 89.56% | 97.22% |
+| **40** | **95.18%** | **97.50% ⭐ SWEET SPOT** |
+| 50 | 98.34% | 97.50% |
+| 64 | 100.00% | 97.50% |
 
-Key Findings
+---
 
-Sweet spot is n = 40 components
-Retains 95.18% of variance using only 62.5% of original features
-PCA + KNN achieves same accuracy as Raw KNN = 97.50%
-Accuracy drops sharply below n = 20 (falls to 55.28% at n = 2)
-PCA reduces feature space by 37% with zero loss in accuracy
+## 🎯 Key Findings
+- **Sweet Spot: n=40 components**
+- Retains **95.18% variance** using only **62.5% of features**
+- PCA + KNN matches Raw KNN accuracy of **97.50%**
+- Accuracy collapses **below n=20** (drops to 55.28% at n=2)
+- **37% reduction** in feature space with zero accuracy loss
+- Total accuracy range across components: **42.22%**
 
+---
 
-Project Files
-FileDescriptionpca_knn_digits.ipynbMain Jupyter Notebook with all codestep1_sample_images.pngSample handwritten digit imagesstep2_variance_curve.pngPCA cumulative explained variance curvestep3_accuracy_vs_components.pngAccuracy vs PCA components chartstep4_reconstructions.pngDigit reconstruction at different compressions
+## 🛠️ Tech Stack
+- **Language:** Python 3.11
+- **Libraries:** Scikit-learn, NumPy, Matplotlib
+- **Environment:** Jupyter Notebook
+- **Dataset:** sklearn built-in Digits dataset
 
-How to Run
+---
 
-Clone this repository
+## 📁 Project Structure
+```
+PCA-KNN-Digit-Recognition/
+├── pca_knn_digits.ipynb              ← Main Jupyter Notebook
+├── step1_sample_images.png           ← Sample digit visualizations
+├── step2_variance_curve.png          ← PCA cumulative variance curve
+├── step3_accuracy_vs_components.png  ← Accuracy vs components chart
+└── step4_reconstructions.png         ← Digit reconstruction quality
+```
 
-git clone https://github.com/lokeshvarmapasupuleti/PCA-KNN-Digit-Recognition.git
+---
 
-Install required libraries
+## 🚀 How to Run
+1. Clone the repository:
+```bash
+   git clone https://github.com/lokeshvarmapasupuleti/PCA-KNN-Digit-Recognition.git
+```
+2. Install dependencies:
+```bash
+   pip install scikit-learn matplotlib numpy jupyter
+```
+3. Open Jupyter Notebook:
+```bash
+   jupyter notebook pca_knn_digits.ipynb
+```
+4. Run all cells sequentially
 
-pip install scikit-learn matplotlib numpy jupyter
+---
 
-Open the notebook
-
-jupyter notebook pca_knn_digits.ipynb
-
-Run all cells one by one using Shift + Enter
-
-
-Tech Stack
-
-Python 3.11
-Scikit-learn
-NumPy
-Matplotlib
-Jupyter Notebook
-
-
-Author
-Lokesh Varma Pasupuleti
+## 👨‍💻 Author
+**Lokesh Varma Pasupuleti**  
 Machine Learning Engineering Student
+```
+
+
+
+
